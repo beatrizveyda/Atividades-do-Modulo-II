@@ -1,0 +1,105 @@
+# 1. Crie uma classe ContaBancaria com um atributo privado __saldo.
+# Inicialize o saldo com 0.
+# ● Crie métodos depositar(valor) e sacar(valor).
+# ● Crie também um método ver_saldo() que retorne o valor do saldo.
+class ContaBancaria:
+    def __init__(self):
+        self.__saldo = 0
+
+    def depositar(self, valor):
+        if valor > 0:
+            self.__saldo += valor
+        else:
+            print("Valor de depósito inválido.")
+
+    def sacar(self, valor):
+        if 0 < valor <= self.__saldo:
+            self.__saldo -= valor
+        else:
+            print("Saldo insuficiente ou valor inválido.")
+
+    def ver_saldo(self):
+        return self.__saldo
+
+conta = ContaBancaria()
+conta.depositar(100)
+conta.sacar(30)
+
+print("Saldo atual:", conta.ver_saldo())
+
+# 2. Crie uma classe Pessoa com os atributos:
+# ● nome (público)
+# ● _anoNasceu (protegido)
+# Instancie um objeto e mostre que é possível acessar _idade, mas que não é recomendado.
+class Pessoa:
+    def __init__(self, nome, anoNasceu):
+        self.nome = nome
+        self._anoNasceu = anoNasceu
+
+p1 = Pessoa("Suzana", 2005)
+
+print("Nome:", p1.nome)
+print("Ano em que nasceu:", p1._anoNasceu)
+
+# 3.Modifique a classe ContaBancaria para usar @property:
+# ● O getter deve retornar o saldo.
+# ● O setter deve permitir alterar o saldo somente se o valor for maior ou igual a zero.
+class ContaBancaria:
+    def __init__(self):
+        self.__saldo = 0
+
+    @property
+    def saldo(self):
+        return self.__saldo
+
+    @saldo.setter
+    def saldo(self, valor):
+        if valor >= 0:
+            self.__saldo = valor
+        else:
+            print("O saldo não pode ser negativo!")
+
+conta = ContaBancaria()
+
+print(conta.saldo)
+
+conta.saldo = 1000
+print(conta.saldo)
+
+conta.saldo = -50
+print(conta.saldo)
+
+# 4.Crie uma classe Produto com atributos privados __nome e __preco.
+# O nome só pode ser lido, não alterado.
+# ● O preço pode ser lido e alterado, mas não pode ser negativo.
+# ● Use @property e @setter.
+class Produto:
+    def __init__(self, nome, preco):
+        self.__nome = nome
+        self.__preco = preco
+
+    @property
+    def nome(self):
+        return self.__nome
+
+    @property
+    def preco(self):
+        return self.__preco
+
+    @preco.setter
+    def preco(self, valor):
+        if valor < 0:
+            print("O preço não pode ser negativo!")
+        else:
+            self.__preco = valor
+
+
+produto = Produto("Notebook", 3500)
+
+print(produto.nome)
+print(produto.preco)
+
+produto.preco = 4200
+print(produto.preco)
+
+produto.preco = -10

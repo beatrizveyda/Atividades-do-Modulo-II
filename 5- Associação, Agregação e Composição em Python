@@ -1,0 +1,83 @@
+# 1. Crie uma classe Carro que possui um Motor.
+# O Motor só faz sentido dentro do Carro.
+# Se o Carro deixar de existir, o Motor também deixa.
+class Motor:
+    def __init__(self, potencia):
+        self.potencia = potencia
+
+    def mostrar_info(self):
+        print(f"Motor de {self.potencia} cavalos.")
+
+
+class Carro:
+    def __init__(self, marca, potencia_motor):
+        self.marca = marca
+        self.motor = Motor(potencia_motor)
+
+    def mostrar_info(self):
+        print(f"Carro: {self.marca}")
+        self.motor.mostrar_info()
+
+carro1 = Carro("Ferrari", 800)
+carro1.mostrar_info()
+
+# 2. Crie uma classe Professor e uma classe Universidade.
+# A Universidade pode ter vários professores.
+# Mas os Professores também podem existir sem a Universidade.
+class Professor:
+    def __init__(self, nome):
+        self.nome = nome
+
+    def apresentar(self):
+        print(f"Professor: {self.nome}")
+
+
+class Universidade:
+    def __init__(self, nome):
+        self.nome = nome
+        self.professores = []
+
+    def adicionar_professor(self, professor):
+        self.professores.append(professor)
+
+    def listar_professores(self):
+        print(f"Universidade {self.nome} — Professores:")
+        for prof in self.professores:
+            print(f"- {prof.nome}")
+
+
+prof1 = Professor("Carlos")
+prof2 = Professor("Marina")
+
+uni = Universidade("UFMA")
+uni.adicionar_professor(prof1)
+uni.adicionar_professor(prof2)
+
+uni.listar_professores()
+
+# 3. Crie uma classe Autor e uma classe Livro.
+# Um autor pode escrever vários livros.
+# Um livro tem apenas um autor.
+# Os objetos devem ser capazes de interagir sem dependência total (um Autor pode existir sem Livro e vice-versa).
+class Autor:
+    def __init__(self, nome):
+        self.nome = nome
+
+    def apresentar(self):
+        print(f"Autor: {self.nome}")
+
+
+class Livro:
+    def __init__(self, titulo, autor: Autor):
+        self.titulo = titulo
+        self.autor = autor
+
+    def detalhes(self):
+        print(f"Livro: {self.titulo} — Autor: {self.autor.nome}")
+
+autor1 = Autor("Jane Austen")
+livro1 = Livro("Orgulho e Preconceito", autor1)
+livro2 = Livro("Emma", autor1)
+
+livro1.detalhes()
+livro2.detalhes()

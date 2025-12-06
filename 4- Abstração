@@ -1,0 +1,56 @@
+from abc import ABC, abstractmethod
+
+class Pagamento(ABC):
+    def __init__(self, valor):
+        self.valor = valor
+
+    @abstractmethod
+    def processar_pagamento(self):
+        pass
+
+
+class Cancelavel(ABC):
+
+    @abstractmethod
+    def cancelar_pagamento(self):
+        pass
+
+
+class CartaoCredito(Pagamento, Cancelavel):
+
+    def processar_pagamento(self):
+        print(f"Processando pagamento de R${self.valor:.2f} no Cartão de Crédito...")
+
+    def cancelar_pagamento(self):
+        print("Pagamento no cartão cancelado!")
+
+
+class Pix(Pagamento, Cancelavel):
+
+    def processar_pagamento(self):
+        print(f"Processando pagamento de R${self.valor:.2f} via Pix...")
+
+    def cancelar_pagamento(self):
+        print("Pagamento via Pix cancelado!")
+
+
+class Boleto(Pagamento, Cancelavel):
+
+    def processar_pagamento(self):
+        print(f"Gerando boleto no valor de R${self.valor:.2f}...")
+
+    def cancelar_pagamento(self):
+        print("Pagamento do boleto cancelado!")
+
+
+if __name__ == "__main__":
+    pagamentos = [
+        CartaoCredito(150),
+        Pix(80),
+        Boleto(220)
+    ]
+
+    for p in pagamentos:
+        p.processar_pagamento()
+        p.cancelar_pagamento()
+        print("-" * 40)

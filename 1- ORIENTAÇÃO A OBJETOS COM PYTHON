@@ -1,0 +1,238 @@
+# 1. Crie uma classe chamada Carro com os atributos marca e modelo. Depois crie dois objetos diferentes dessa classe e imprima os valores.
+class Carro:
+    def __init__(self, marca, modelo):
+        self.marca = marca
+        self.modelo = modelo
+
+carro1 = Carro("Renault", "Kwid")
+carro2 = Carro("Chevrolet", "Camaro")
+
+print(carro1.marca, carro1.modelo)
+print(carro2.marca, carro2.modelo)
+
+# 2. Crie uma classe chamada Cachorro com os atributos nome e idade. Adicione um método que exibe "Au au, meu nome é X e tenho Y anos".
+class Cachorro:
+    def __init__(self, nome, idade):
+        self.nome = nome
+        self.idade = idade
+
+    def falar(self):
+        print(f"Au au, meu nome é {self.nome} e tenho {self.idade} anos")
+
+dog = Cachorro("Laika", 8)
+dog.falar()
+
+# 3.Crie uma classe chamada Livro com atributos titulo, autor e ano. Instancie três livros diferentes e mostre suas informações.
+class Livro:
+    def __init__(self, titulo, autor, ano):
+        self.titulo = titulo
+        self.autor = autor
+        self.ano = ano
+
+livro1 = Livro("Meridiano de Sangue", "Cormac McCarth", 1985)
+livro2 = Livro("A Hora da Estrela", "Clarice Lispector", 1977)
+livro3 = Livro("O Alienista", "Machado de Assis", 1882)
+
+print(livro1.titulo, livro1.autor, livro1.ano)
+print(livro2.titulo, livro2.autor, livro2.ano)
+print(livro3.titulo, livro3.autor, livro3.ano)
+
+
+#4. Adicione à classe Carro um método chamado dirigir() que imprime "O carro está em movimento".
+class Carro:
+    def __init__(self, marca, modelo):
+        self.marca = marca
+        self.modelo = modelo
+
+    def dirigir(self):
+        print("O carro está em movimento")
+
+carro = Carro("Renault", "Kwid")
+carro.dirigir()
+
+# 5. Na classe Cachorro, adicione um método aniversario() que aumenta a idade em 1 e mostre o novo valor.
+class Cachorro:
+    def __init__(self, nome, idade):
+        self.nome = nome
+        self.idade = idade
+
+    def aniversario(self):
+        self.idade += 1
+        print(f"Agora tenho {self.idade} anos!")
+
+dog = Cachorro("Laika", 8)
+dog.aniversario()
+
+# 6. Crie uma classe ContaBancaria com os atributos titular e saldo. Adicione métodos para depositar(valor)
+# e sacar(valor). Garanta que o saldo não fique negativo.
+class ContaBancaria:
+    def __init__(self, titular, saldo=0):
+        self.titular = titular
+        self.saldo = saldo
+
+    def depositar(self, valor):
+        self.saldo += valor
+
+    def sacar(self, valor):
+        if valor <= self.saldo:
+            self.saldo -= valor
+        else:
+            print("Saldo insuficiente")
+
+conta = ContaBancaria("Bertulina", 100)
+conta.depositar(50)
+conta.sacar(30)
+print(conta.saldo)
+
+# 7. Crie uma classe Pessoa com atributos nome e idade. Depois crie uma classe Estudante que herda de Pessoa e adiciona matricula e curso.
+class Pessoa:
+    def __init__(self, nome, idade):
+        self.nome = nome
+        self.idade = idade
+
+class Estudante(Pessoa):
+    def __init__(self, nome, idade, matricula, curso):
+        super().__init__(nome, idade)
+        self.matricula = matricula
+        self.curso = curso
+
+aluno = Estudante("Ana", 19, "2025A", "Literatura")
+print(aluno.nome, aluno.idade, aluno.matricula, aluno.curso)
+
+# 8. Crie uma classe Funcionario que herda de Pessoa e adiciona salario. Crie um método que calcula o 13º salário (um salário extra).
+class Pessoa:
+    def __init__(self, nome, idade):
+        self.nome = nome
+        self.idade = idade
+
+class Funcionario(Pessoa):
+    def __init__(self, nome, idade, salario):
+        super().__init__(nome, idade)
+        self.salario = salario
+
+    def decimo_terceiro(self):
+        return self.salario
+
+func = Funcionario("Carlos", 40, 3000)
+print(f"13° salário de {func.nome}: R${func.decimo_terceiro()}")
+
+# 9. Crie uma classe Professor que herda de Funcionario e adiciona a propriedade disciplina. Crie um método que exiba "Professor X leciona Y".
+class Pessoa:
+    def __init__(self, nome, idade):
+        self.nome = nome
+        self.idade = idade
+
+class Funcionario(Pessoa):
+    def __init__(self, nome, idade, salario):
+        super().__init__(nome, idade)
+        self.salario = salario
+
+    def decimo_terceiro(self):
+        return self.salario
+
+class Professor(Funcionario):
+    def __init__(self, nome, idade, salario, disciplina):
+        super().__init__(nome, idade, salario)
+        self.disciplina = disciplina
+
+    def apresentar_disciplina(self):
+        print(f"Professor {self.nome} leciona {self.disciplina}.")
+
+prof = Professor("Letícia", 40, 5000, "Matemática")
+prof.apresentar_disciplina()
+
+# 10. Crie uma classe Artista com um método apresentar() que imprime "Sou artista".
+# Crie uma classe Programador com um método apresentar() que imprime "Sou programador".
+# Depois crie uma classe PessoaMultiTalento que herda de ambas e veja qual método é chamado.
+class Artista:
+    def apresentar(self):
+        print("Sou artista")
+
+class Programador:
+    def apresentar(self):
+        print("Sou programador")
+
+class PessoaMultiTalento(Artista, Programador):
+    pass
+
+p1= PessoaMultiTalento()
+p1.apresentar()
+
+# 11.Use super() em todas as classes do exercício anterior para que os métodos sejam chamados em cadeia, seguindo a MRO.
+class Pessoa:
+    def apresentar(self):
+        pass
+
+class Artista(Pessoa):
+    def apresentar(self):
+        print("Sou artista")
+        super().apresentar()
+
+class Programador(Pessoa):
+    def apresentar(self):
+        print("Sou programador")
+        super().apresentar()
+
+class PessoaMultiTalento(Artista, Programador):
+    def apresentar(self):
+        print("Sou multi talento")
+        super().apresentar()
+
+p = PessoaMultiTalento()
+p.apresentar()
+
+# 12. Modele um sistema escolar simples:
+# ● Classe Pessoa (nome, idade)
+# ● Classe Aluno (herda de Pessoa, com matrícula e notas)
+# ● Classe Professor (herda de Pessoa, com disciplina e salário)
+# ● Crie métodos para cadastrar notas no aluno e calcular a média.
+# ● Crie objetos de alunos e professores e exiba os dados formatados.
+
+class Pessoa:
+    def __init__(self, nome, idade):
+        self.nome = nome
+        self.idade = idade
+
+    def apresentar(self):
+        return f"Nome: {self.nome}, Idade: {self.idade} anos"
+
+class Aluno(Pessoa):
+    def __init__(self, nome, idade, matricula):
+        super().__init__(nome, idade)
+        self.matricula = matricula
+        self.notas = []
+
+    def adicionar_nota(self, nota):
+        self.notas.append(nota)
+
+    def calcular_media(self):
+        if len(self.notas) == 0:
+            return 0
+        return sum(self.notas) / len(self.notas)
+
+    def apresentar(self):
+        return f"Aluno: {self.nome}, Matrícula: {self.matricula}, Média: {self.calcular_media():.2f}"
+
+class Professor(Pessoa):
+    def __init__(self, nome, idade, disciplina, salario):
+        super().__init__(nome, idade)
+        self.disciplina = disciplina
+        self.salario = salario
+
+    def apresentar(self):
+        return f"Professor: {self.nome}, Idade: {self.idade}, Disciplina: {self.disciplina}, Salário: R${self.salario:.2f}"
+
+aluno1 = Aluno("Débora", 17, "A123")
+aluno1.adicionar_nota(8.5)
+aluno1.adicionar_nota(9.0)
+aluno1.adicionar_nota(7.5)
+
+aluno2 = Aluno("João", 18, "B456")
+aluno2.adicionar_nota(6.0)
+aluno2.adicionar_nota(7.0)
+
+prof1 = Professor("Carlos", 40, "Matemática", 3500)
+prof2 = Professor("Ana", 35, "Português", 3200)
+
+print(aluno1.apresentar())
+print(prof1.apresentar())
